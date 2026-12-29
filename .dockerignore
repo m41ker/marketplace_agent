@@ -1,0 +1,54 @@
+# === Секреты (критично! не должны попасть в образ) ===
+.env
+.env.local
+.env.*.local
+
+# === Python кэш ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+
+# === Виртуальные окружения ===
+venv/
+.venv/
+env/
+
+# === Git ===
+.git/
+.gitignore
+
+# === Тесты (не нужны в production-образе) ===
+test_*.py
+test.py
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# === IDE / редакторы ===
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# === Docker-файлы (сами себя не копируют, но исключаем явно) ===
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# === Документация (не нужна в образе) ===
+README.md
+*.md
+
+# === ОС и логи ===
+.DS_Store
+Thumbs.db
+*.log
+logs/
+
+# === Экспортированные карточки ===
+card_*.json
+export_*.json
