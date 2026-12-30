@@ -26,6 +26,7 @@ AI-агент для генерации SEO-оптимизированных к�
 - ✅ Веб-интерфейс на **Streamlit** с примерами и JSON-экспортом
 - ✅ **Docker** + Docker Compose для production-деплоя
 - ✅ Мульти-тест на разных категориях (электроника, обувь, книги)
+- ✅ Оценка качества через **RAGAS** (faithfulness, answer_relevancy)
 
 ## 🏗 Архитектура
 
@@ -38,6 +39,7 @@ marketplace_agent/
 ├── config.py             # Конфигурация платформ и загрузка ключей из .env
 ├── app.py                # Streamlit веб-интерфейс
 ├── test_products.py      # Мульти-тест: 3 товара × 2 платформы
+├── test_ragas.py         # Оценка качества через RAGAS
 ├── test_keys.py          # Диагностика API-ключей
 ├── requirements.txt      # Python-зависимости
 ├── Dockerfile            # Образ контейнера
@@ -156,8 +158,32 @@ docker-compose down
 
 ```bash
 python test_products.py   # 3 товара × 2 платформы = 6 карточек
-python test_keys.py       # диагностика API-ключей
+python test_ragas.py      # Оценка качества через RAGAS
+python test_keys.py       # Диагностика API-ключей
 ```
+
+## 📈 Оценка качества (RAGAS)
+
+Проект интегрирован с **RAGAS** для автоматической оценки качества генерации:
+
+```bash
+python test_ragas.py
+```
+
+**Текущие метрики (Ollama llama3.2:3b):**
+- Faithfulness: 0.389
+- Answer Relevancy: 0.593
+- Средняя: 0.491
+
+**Почему метрики ниже идеала:**
+1. RAGAS создан для RAG-систем, а не для генерации карточек
+2. Локальная модель-оценщик (llama3.2:3b) слабее облачных аналогов
+3. Ground truth короткий — модель добавляет релевантные детали (эмодзи, структура), которые оценщик считает "галлюцинациями"
+
+**Планируется:**
+- Переход на YandexGPT/GigaChat как оценщик (требует InstructorLLM в RAGAS 0.4.x)
+- Адаптация метрик под задачу генерации карточек
+- Добавление кастомных метрик (SEO-оптимизация, соответствие лимитам)
 
 ## 🔧 Технологии
 
@@ -170,6 +196,7 @@ python test_keys.py       # диагностика API-ключей
 | Контейнеризация | Docker + Docker Compose |
 | HTTP | requests |
 | Конфигурация | python-dotenv |
+| Оценка качества | RAGAS 0.1.22 |
 
 ## 🛡 Безопасность
 
@@ -181,7 +208,8 @@ python test_keys.py       # диагностика API-ключей
 ## 📈 Roadmap
 
 - [ ] Официальные API WB и Ozon (кабинет продавца)
-- [ ] Оценка качества карточек через RAGAS
+- [ ] Переход на RAGAS 0.4.x с YandexGPT через InstructorLLM
+- [ ] Кастомные метрики качества (SEO-оптимизация, соответствие лимитам)
 - [ ] История генераций в SQLite
 - [ ] Пакетный импорт из CSV
 - [ ] Telegram-бот
@@ -193,8 +221,7 @@ python test_keys.py       # диагностика API-ключей
 **Игнатов Михаил**
 - GitHub: https://github.com/m41ker
 - Email: ai-mikhail.pro@yandex.ru
-- Telegram: @i_mikhail1
-
+- Telegram @i_mikhail1
 
 ## 📄 Лицензия
 
